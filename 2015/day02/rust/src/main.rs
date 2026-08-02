@@ -57,7 +57,7 @@ fn parse_line(line: &str) -> Present {
 fn main() {
     let path = Path::new("../input.txt");
     let file = File::open(&path).expect("Couldn't open file");
-    let reader = io::BufReader::new(file);
+    let reader = BufReader::new(file);
     let input: Vec<Present> = reader
         .lines()
         .map(|line| parse_line(&line.expect("Error reading line")))
